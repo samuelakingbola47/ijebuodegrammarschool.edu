@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Life — Ijebu-Ode Grammar School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="demo-ribbon">PROTOTYPE DEMO — Not yet live. <strong>No real student data.</strong></div>
+<div class="nav-overlay" id="nav-overlay"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog">
+  <div class="offcanvas-bg" aria-hidden="true"></div>
+  <div class="offcanvas-head"><div class="offcanvas-brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="offcanvas-crest"><div><div class="offcanvas-title">Ijebu-Ode Grammar School</div><div class="offcanvas-sub">Est. Jan. 20, 1913</div></div></div><button class="offcanvas-close" id="offcanvas-close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="offcanvas-scroll"><nav class="offcanvas-nav">
+    <a href="index.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+    <a href="about.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><circle cx="12" cy="12" r="10"/></svg>About the School</a>
+    <a href="academics.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Academics</a>
+    <a href="students.html" class="active"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/></svg>Student Life</a>
+    <a href="news.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/></svg>News &amp; Events</a>
+    <div class="nav-label">Alumni</div>
+    <button class="offcanvas-sub-toggle" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 20px;background:none;border:none;color:var(--on-dark-muted);font-size:15px;font-weight:500;cursor:pointer;border-left:3px solid transparent;"><span style="display:flex;align-items:center;gap:11px;"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;stroke:currentColor;fill:none;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>JOGSOBA</span><svg class="icon sub-icon" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;transition:transform 0.2s;"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="nav-sub"><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="constitution.html">Constitution</a><a href="admin.html">Admin Console</a></div>
+  </nav></div>
+  <div class="offcanvas-foot"><a href="admin.html" class="btn btn-ghost-light btn-sm" style="justify-content:center;">Staff Login</a><a href="jogsoba.html#join" class="btn btn-gold btn-sm" style="justify-content:center;">Join JOGSOBA</a><div class="offcanvas-motto">"Non Nobis Domine"</div></div>
+</aside>
+<header class="site-header"><div class="container header-inner">
+  <a href="index.html" class="brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="brand-crest"><span class="brand-text"><span class="name">Ijebu-Ode Grammar School</span><span class="sub">Non Nobis Domine · Est. 1913</span></span></a>
+  <ul class="main-nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="academics.html">Academics</a></li><li><a href="students.html" class="active">Student Life</a></li><li><a href="news.html">News &amp; Events</a></li><li class="has-dropdown"><a href="jogsoba.html">JOGSOBA <span class="caret">▾</span></a><div class="dropdown"><div class="dd-label">Alumni Association</div><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="jogsoba.html#directory">Alumni Directory</a><a href="constitution.html">Constitution</a><a href="jogsoba.html#events">Events &amp; Reunions</a><div class="dd-divider"></div><div class="dd-label">Admin Access</div><a href="admin.html">National Body (NEC)</a><a href="admin.html">Set Presidents Panel</a></div></li></ul>
+  <div class="nav-actions"><a href="admin.html" class="btn btn-ghost-light btn-sm">Login</a><a href="jogsoba.html#join" class="btn btn-gold btn-sm">Join JOGSOBA</a><button class="nav-toggle" id="nav-toggle" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+
+<section class="page-head"><div class="container"><span class="eyebrow" style="margin-bottom:10px;">FOR STUDENTS</span><h1>Student Life at JOGS</h1><p class="lede">Resources, announcements, mentorship from old boys — everything a JOGS student needs to thrive, in one place.</p></div></section>
+<div class="wave" style="background:var(--purple-mid);"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="fill:var(--off-white);"><path d="M0,60 C400,0 1040,0 1440,60 Z"/></svg></div>
+
+<!-- Resource library -->
+<section class="section">
+  <div class="container">
+    <div class="section-head fade-up" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:28px;">
+      <div><span class="eyebrow on-light">STUDY RESOURCES</span><h2 style="margin-top:8px;">Notes &amp; past questions by subject</h2></div>
+      <span class="demo-badge">Sample subjects — demo only</span>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-chip active" data-filter="all">All subjects</button>
+      <button class="filter-chip" data-filter="maths">Mathematics</button>
+      <button class="filter-chip" data-filter="english">English</button>
+      <button class="filter-chip" data-filter="science">Sciences</button>
+      <button class="filter-chip" data-filter="arts">Arts &amp; Humanities</button>
+    </div>
+    <div class="col4">
+      <div class="card card-hover fade-up" data-tags="maths" style="accent-color:var(--purple);">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(107,45,143,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--purple);width:18px;height:18px;"><path d="M4 4h16v16H4z"/><path d="M9 9h6M9 14h6M9 4v16"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">SS3 Mathematics</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Past questions · 24 files</p>
+        <a href="#" class="pill pill-purple" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+      <div class="card card-hover fade-up" data-tags="english">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(26,92,40,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--green);width:18px;height:18px;"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/><path d="M8 8h8M8 12h8"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">English Language</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Notes &amp; comprehension · 18 files</p>
+        <a href="#" class="pill pill-green" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+      <div class="card card-hover fade-up" data-tags="science">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(107,45,143,0.08);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--purple-mid);width:18px;height:18px;"><path d="M9 3h6M10 3v6.2L5 19a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9.2V3"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">Chemistry</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Practical guides · 12 files</p>
+        <a href="#" class="pill pill-purple" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+      <div class="card card-hover fade-up" data-tags="science">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(212,160,23,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--gold);width:18px;height:18px;"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">Physics</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Notes &amp; past questions · 16 files</p>
+        <a href="#" class="pill pill-gold" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+      <div class="card card-hover fade-up" data-tags="science">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(26,92,40,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--green);width:18px;height:18px;"><path d="M6 3h12M9 3v6l-5 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">Biology</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Notes &amp; diagrams · 20 files</p>
+        <a href="#" class="pill pill-green" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+      <div class="card card-hover fade-up" data-tags="maths">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(107,45,143,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--purple);width:18px;height:18px;"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">Further Mathematics</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Worked examples · 10 files</p>
+        <a href="#" class="pill pill-purple" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+      <div class="card card-hover fade-up" data-tags="arts">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(212,160,23,0.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--gold);width:18px;height:18px;"><path d="M3 10l9-6 9 6-9 6-9-6Z"/><path d="M7 12.5V18l5 3 5-3v-5.5"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">Government &amp; History</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Notes &amp; essays · 14 files</p>
+        <a href="#" class="pill pill-gold" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+      <div class="card card-hover fade-up" data-tags="english arts">
+        <div style="width:40px;height:40px;border-radius:9px;background:rgba(26,92,40,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:14px;"><svg class="icon" viewBox="0 0 24 24" style="stroke:var(--green);width:18px;height:18px;"><path d="M12 3c4 0 7 2.5 7 6s-3 6-7 6-7-2.5-7-6 3-6 7-6Z"/><path d="M12 15v6M9 21h6"/></svg></div>
+        <h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);margin-bottom:4px;">Literature in English</h4>
+        <p style="font-size:12.5px;color:var(--text-muted);">Set texts &amp; guides · 9 files</p>
+        <a href="#" class="pill pill-green" style="margin-top:12px;display:inline-flex;">Download →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mentorship + Announcements -->
+<section class="section bg-off2">
+  <div class="container">
+    <div class="col2">
+      <div class="fade-up">
+        <span class="eyebrow on-light">ALUMNI MENTORSHIP</span>
+        <h2 style="font-size:26px;margin-top:10px;margin-bottom:18px;">Connect with an old boy who's been where you're going</h2>
+        <p style="font-size:15px;color:var(--text-muted);margin-bottom:20px;line-height:1.75;">JOGSOBA members offer career guidance, tutoring, and university advice through this platform. Browse open offers directly from the alumni network.</p>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="lr"><div><h4>Software internship — remote</h4><p>Adewale Bankole · Set of 1996 · Toronto</p></div><span class="pill pill-green">Open</span></div>
+          <div class="lr"><div><h4>Free WAEC maths tutoring, Saturdays</h4><p>Funke Ogunleye · Set of 1994 · Lagos</p></div><span class="pill pill-green">Open</span></div>
+          <div class="lr"><div><h4>Career chat: medicine &amp; the sciences</h4><p>Tunde Adeyemi · Set of 2003 · Abeokuta</p></div><span class="pill pill-slate">Filled</span></div>
+        </div>
+        <a href="jogsoba.html#directory" class="btn btn-purple btn-sm">Browse all mentorship offers</a>
+      </div>
+      <div class="fade-up">
+        <span class="eyebrow on-light">SCHOOL NOTICES</span>
+        <h2 style="font-size:26px;margin-top:10px;margin-bottom:18px;">Announcements from the administration</h2>
+        <div class="card">
+          <div class="lr"><div><h4>Third term resumption confirmed</h4><p>Posted by the Vice Principal · Demo</p></div><span class="pill pill-gold">New</span></div>
+          <div class="lr"><div><h4>Inter-house sports competition dates set</h4><p>Posted by the Sports Master · Demo</p></div></div>
+          <div class="lr"><div><h4>WAEC registration window now open</h4><p>Posted by Examinations Officer · Demo</p></div></div>
+          <div class="lr"><div><h4>Scholarship opportunity from JOGSOBA</h4><p>Posted by JOGSOBA · Demo</p></div><span class="pill pill-green">Open</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="brand-crest" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(212,160,23,0.4);"><p>Ijebu-Ode Grammar School — shaping students into leaders since January 20, 1913.</p><div class="footer-motto">"Non Nobis Domine"</div></div><div class="footer-col"><h5>The School</h5><a href="about.html">About &amp; History</a><a href="academics.html">Academics</a><a href="students.html">Student Life</a><a href="news.html">News &amp; Events</a></div><div class="footer-col"><h5>JOGSOBA</h5><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="constitution.html">Constitution</a><a href="jogsoba.html#events">Events &amp; Reunions</a></div><div class="footer-col"><h5>Admin</h5><a href="admin.html">Admin Console</a><a href="admin.html">Staff Login</a></div></div><div class="footer-bottom"><span>© 2026 Ijebu-Ode Grammar School. Prototype demo — not yet live.</span><span>Built by a serving corps member · <a href="https://www.linkedin.com/in/akingbola-samuel-063058250/" target="_blank" rel="noopener">AKINGBOLA SAMUEL</a> · NYSC CDS Project</span></div></div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

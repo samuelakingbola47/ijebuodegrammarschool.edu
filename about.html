@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Ijebu-Ode Grammar School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="demo-ribbon">PROTOTYPE DEMO — For review by school leadership &amp; JOGSOBA. <strong>Not yet live.</strong></div>
+<div class="nav-overlay" id="nav-overlay"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog" aria-label="Site navigation">
+  <div class="offcanvas-bg" aria-hidden="true"></div>
+  <div class="offcanvas-head">
+    <div class="offcanvas-brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="offcanvas-crest"><div><div class="offcanvas-title">Ijebu-Ode Grammar School</div><div class="offcanvas-sub">Est. Jan. 20, 1913</div></div></div>
+    <button class="offcanvas-close" id="offcanvas-close" aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="offcanvas-scroll"><nav class="offcanvas-nav">
+    <a href="index.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+    <a href="about.html" class="active"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>About the School</a>
+    <a href="academics.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Academics</a>
+    <a href="students.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/></svg>Student Life</a>
+    <a href="news.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/></svg>News &amp; Events</a>
+    <div class="nav-label">Alumni</div>
+    <button class="offcanvas-sub-toggle" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 20px;background:none;border:none;color:var(--on-dark-muted);font-size:15px;font-weight:500;cursor:pointer;border-left:3px solid transparent;"><span style="display:flex;align-items:center;gap:11px;"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;stroke:currentColor;fill:none;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>JOGSOBA</span><svg class="icon sub-icon" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;transition:transform 0.2s;"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="nav-sub"><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="jogsoba.html#directory">Alumni Directory</a><a href="constitution.html">Constitution</a><a href="admin.html">Admin Console</a></div>
+  </nav></div>
+  <div class="offcanvas-foot"><a href="admin.html" class="btn btn-ghost-light btn-sm" style="justify-content:center;">Staff Login</a><a href="jogsoba.html#join" class="btn btn-gold btn-sm" style="justify-content:center;">Join JOGSOBA</a><div class="offcanvas-motto">"Non Nobis Domine"</div></div>
+</aside>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="brand-crest"><span class="brand-text"><span class="name">Ijebu-Ode Grammar School</span><span class="sub">Non Nobis Domine · Est. 1913</span></span></a>
+    <ul class="main-nav">
+      <li><a href="index.html">Home</a></li><li><a href="about.html" class="active">About</a></li><li><a href="academics.html">Academics</a></li><li><a href="students.html">Student Life</a></li><li><a href="news.html">News &amp; Events</a></li>
+      <li class="has-dropdown"><a href="jogsoba.html">JOGSOBA <span class="caret">▾</span></a><div class="dropdown"><div class="dd-label">Alumni Association</div><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="jogsoba.html#directory">Alumni Directory</a><a href="constitution.html">Constitution</a><a href="jogsoba.html#events">Events &amp; Reunions</a><div class="dd-divider"></div><div class="dd-label">Admin Access</div><a href="admin.html">National Body (NEC)</a><a href="admin.html">Set Presidents Panel</a></div></li>
+    </ul>
+    <div class="nav-actions"><a href="admin.html" class="btn btn-ghost-light btn-sm">Login</a><a href="jogsoba.html#join" class="btn btn-gold btn-sm">Join JOGSOBA</a><button class="nav-toggle" id="nav-toggle" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+  </div>
+</header>
+
+<section class="page-head"><div class="container"><span class="eyebrow" style="margin-bottom:10px;">OUR HISTORY</span><h1>113 Years as Ijebuland's Beacon of Learning</h1><p class="lede">From fourteen students in 1913 to generations of leaders across the globe — the story of Ijebu-Ode Grammar School.</p></div></section>
+<div class="wave" style="background:var(--purple-mid);"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="fill:var(--off-white);"><path d="M0,60 C400,0 1040,0 1440,60 Z"/></svg></div>
+
+<section class="section">
+  <div class="container">
+    <div class="two-col-img">
+      <div class="fade-up">
+        <span class="eyebrow on-light">THE BEGINNING</span>
+        <h2 style="margin-top:10px;margin-bottom:20px;">A school born from faith and vision</h2>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:16px;">On <strong style="color:var(--purple-dark);">January 20, 1913</strong>, Reverend S.J. Gansallo, supported by Rev. J.A. Cole and the Church Missionary Society, opened the doors of Ijebu-Ode Grammar School to fourteen pioneering students. It was the first secondary school in all of Ijebuland — a milestone that would define the region's educational landscape for over a century.</p>
+        <p style="font-size:16px;color:var(--text-muted);line-height:1.8;margin-bottom:28px;">Those early students carried more than textbooks. They carried the hopes of a community finally given access to structured secondary education. The school's motto — <em>"Non Nobis Domine"</em> (Not unto us, O Lord) — was chosen as a constant reminder that the purpose of this education was never personal glory, but service.</p>
+        <div style="background:var(--gold-pale);border-left:4px solid var(--gold);border-radius:var(--r);padding:20px 24px;">
+          <p style="font-size:15px;color:var(--text-mid);font-style:italic;line-height:1.75;">"Not unto us, O Lord, but to Your name give glory" — the school motto that has guided every graduating set for over a hundred years.</p>
+        </div>
+      </div>
+      <div class="crest-box fade-up"><img src="img/school-crest.jpg" alt="School crest"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-off2">
+  <div class="container">
+    <div class="section-head fade-up"><span class="eyebrow on-light">MILESTONES</span><h2>A timeline of the school's story</h2></div>
+    <div style="max-width:720px;">
+      <div class="timeline">
+        <div class="tl-item fade-up"><div class="tl-year">20 January 1913</div><h4>The school is founded</h4><p>Rev. S.J. Gansallo opens Ijebu-Ode Grammar School under the Church Missionary Society with 14 students — the first secondary school in Ijebuland.</p></div>
+        <div class="tl-item fade-up"><div class="tl-year">1919</div><h4>Rev. Ransome-Kuti takes the helm</h4><p>Rev. Israel Oludotun Ransome-Kuti becomes principal, bringing fresh energy and cementing the school's academic and moral standing across the region.</p></div>
+        <div class="tl-item fade-up"><div class="tl-year">1922</div><h4>JOGSOBA is established</h4><p>The Ijebu-Ode Grammar School Old Boys' Association is founded, beginning a tradition of alumni engagement that continues to this day across three continents.</p></div>
+        <div class="tl-item fade-up"><div class="tl-year">1996</div><h4>JOGSOBA constitution formalised</h4><p>The association adopts a formal constitution to govern its national and international structure — last amended May 3, 2025.</p></div>
+        <div class="tl-item fade-up"><div class="tl-year">2026</div><h4>The school goes digital</h4><p>This unified platform launches as an NYSC CDS initiative — connecting students, alumni, and school administration in one shared digital home.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-purple">
+  <div class="container">
+    <div class="section-head fade-up"><span class="eyebrow">THE CREST EXPLAINED</span><h2>What the symbols stand for</h2></div>
+    <div class="col3">
+      <div class="card on-dark fade-up"><div style="font-size:28px;margin-bottom:12px;">✝</div><h4 style="color:var(--gold-light);font-size:17px;margin-bottom:8px;">The Cross</h4><p style="color:var(--on-dark-muted);font-size:14.5px;line-height:1.7;">Representing the Christian faith that founded the school and the values of service and sacrifice that run through its history.</p></div>
+      <div class="card on-dark fade-up"><div style="font-size:28px;margin-bottom:12px;">📖</div><h4 style="color:var(--gold-light);font-size:17px;margin-bottom:8px;">The Open Book</h4><p style="color:var(--on-dark-muted);font-size:14.5px;line-height:1.7;">Knowledge and learning — the school's primary gift to every student who passes through its gates.</p></div>
+      <div class="card on-dark fade-up"><div style="font-size:28px;margin-bottom:12px;">🌴</div><h4 style="color:var(--gold-light);font-size:17px;margin-bottom:8px;">The Palm Tree &amp; Swords</h4><p style="color:var(--on-dark-muted);font-size:14.5px;line-height:1.7;">Symbols of Ijebuland's heritage — rooted in culture, standing in strength, ready for service.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="brand-crest" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(212,160,23,0.4);"><p>Ijebu-Ode Grammar School — the first secondary school in Ijebuland. Enlightening students, shaping leaders, serving the community since January 20, 1913.</p><div class="footer-motto">"Non Nobis Domine" — Not unto us, O Lord</div></div><div class="footer-col"><h5>The School</h5><a href="about.html">About &amp; History</a><a href="academics.html">Academics</a><a href="students.html">Student Life</a><a href="news.html">News &amp; Events</a><a href="admin.html">Staff Login</a></div><div class="footer-col"><h5>JOGSOBA</h5><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="jogsoba.html#directory">Alumni Directory</a><a href="constitution.html">Constitution</a><a href="jogsoba.html#events">Events &amp; Reunions</a></div><div class="footer-col"><h5>Admin Access</h5><a href="admin.html">Admin Console</a><a href="admin.html">National Body (NEC)</a><a href="admin.html">Set Presidents</a><a href="admin.html">School Staff Login</a></div></div><div class="footer-bottom"><span>© 2026 Ijebu-Ode Grammar School. Prototype demo — not yet live.</span><span>Built by a serving corps member · <a href="https://www.linkedin.com/in/akingbola-samuel-063058250/" target="_blank" rel="noopener">AKINGBOLA SAMUEL</a> · NYSC CDS Project</span></div></div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

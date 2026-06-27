@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOGSOBA — Ijebu-Ode Grammar School Old Boys' Association</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .jogsoba-hero { background: linear-gradient(145deg, var(--purple-deep) 0%, var(--green-mid) 100%); color: var(--on-dark); padding: 80px 0 0; position: relative; overflow: hidden; }
+  .jogsoba-hero::before { content: ''; position: absolute; right: -60px; top: 50%; transform: translateY(-60%); width: min(480px, 50vw); height: min(480px, 50vw); background-image: url('img/jogsoba-logo.jpg'); background-size: contain; background-repeat: no-repeat; background-position: center; opacity: 0.1; }
+  .jogsoba-hero .container { position: relative; z-index: 1; padding-bottom: 60px; }
+  .member-form { background: var(--white); border-radius: var(--r); padding: 32px; box-shadow: var(--shadow-lg); }
+  .member-form h3 { font-size: 22px; color: var(--purple-dark); margin-bottom: 6px; }
+  .member-form p  { font-size: 14px; color: var(--text-muted); margin-bottom: 22px; }
+</style>
+</head>
+<body>
+<div class="demo-ribbon">PROTOTYPE DEMO — Not yet live. <strong>No real alumni data.</strong></div>
+<div class="nav-overlay" id="nav-overlay"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog">
+  <div class="offcanvas-bg" aria-hidden="true"></div>
+  <div class="offcanvas-head"><div class="offcanvas-brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="offcanvas-crest"><div><div class="offcanvas-title">Ijebu-Ode Grammar School</div><div class="offcanvas-sub">Est. Jan. 20, 1913</div></div></div><button class="offcanvas-close" id="offcanvas-close"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div class="offcanvas-scroll"><nav class="offcanvas-nav">
+    <a href="index.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+    <a href="about.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><circle cx="12" cy="12" r="10"/></svg>About the School</a>
+    <a href="academics.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/></svg>Academics</a>
+    <a href="students.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/></svg>Student Life</a>
+    <a href="news.html"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;"><path d="M4 4h16v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4z"/></svg>News &amp; Events</a>
+    <div class="nav-label">Alumni</div>
+    <button class="offcanvas-sub-toggle" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:12px 20px;background:rgba(255,255,255,0.05);border:none;color:var(--gold-light);font-size:15px;font-weight:600;cursor:pointer;border-left:3px solid var(--gold);"><span style="display:flex;align-items:center;gap:11px;"><svg class="icon" viewBox="0 0 24 24" style="width:17px;height:17px;stroke:currentColor;fill:none;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>JOGSOBA</span><svg class="icon sub-icon" viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;transition:transform 0.2s;"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="nav-sub"><a href="jogsoba.html" class="active">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="jogsoba.html#directory">Alumni Directory</a><a href="constitution.html">Constitution</a><a href="jogsoba.html#events">Events &amp; Reunions</a><a href="admin.html">Admin Console</a></div>
+  </nav></div>
+  <div class="offcanvas-foot"><a href="admin.html" class="btn btn-ghost-light btn-sm" style="justify-content:center;">Executive Login</a><a href="#join" class="btn btn-gold btn-sm" style="justify-content:center;">Become a Member</a><div class="offcanvas-motto">"Non Nobis Domine"</div></div>
+</aside>
+
+<header class="site-header"><div class="container header-inner">
+  <a href="index.html" class="brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="brand-crest"><span class="brand-text"><span class="name">Ijebu-Ode Grammar School</span><span class="sub">Non Nobis Domine · Est. 1913</span></span></a>
+  <ul class="main-nav"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="academics.html">Academics</a></li><li><a href="students.html">Student Life</a></li><li><a href="news.html">News &amp; Events</a></li><li class="has-dropdown"><a href="jogsoba.html" class="active">JOGSOBA <span class="caret">▾</span></a><div class="dropdown"><div class="dd-label">Alumni Association</div><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="jogsoba.html#directory">Alumni Directory</a><a href="constitution.html">Constitution</a><a href="jogsoba.html#events">Events &amp; Reunions</a><div class="dd-divider"></div><div class="dd-label">Admin Access</div><a href="admin.html">National Body (NEC)</a><a href="admin.html">Set Presidents Panel</a></div></li></ul>
+  <div class="nav-actions"><a href="admin.html" class="btn btn-ghost-light btn-sm">Executive Login</a><a href="#join" class="btn btn-gold btn-sm">Become a Member</a><button class="nav-toggle" id="nav-toggle" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
+</div></header>
+
+<!-- JOGSOBA Hero -->
+<section class="jogsoba-hero">
+  <div class="container">
+    <div style="max-width:600px;">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px;">
+        <img src="img/jogsoba-logo.jpg" alt="JOGSOBA logo" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);box-shadow:0 0 0 4px rgba(212,160,23,0.2);">
+        <div><div style="font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);">Since 1922</div><div style="font-family:var(--font-display);font-size:18px;color:var(--on-dark);">Ijebu-Ode Grammar School Old Boys' Association</div></div>
+      </div>
+      <h1 style="font-size:clamp(32px,4.5vw,54px);line-height:1.08;margin-bottom:20px;">Together in Unity, <span style="color:var(--gold-light);font-style:italic;">Excellence &amp; Service</span></h1>
+      <p style="font-size:17px;color:var(--on-dark-muted);line-height:1.75;margin-bottom:32px;">JOGSOBA has connected old boys of Ijebu-Ode Grammar School since 1922 — across Ijebu, across Lagos, across North America and Europe. This platform gives every graduating set its own home, and every member a way to stay connected and give back.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#join" class="btn btn-gold">Become a Member</a>
+        <a href="constitution.html" class="btn btn-ghost-light">Read the Constitution</a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wave" style="background:linear-gradient(145deg,var(--purple-deep),var(--green-mid));"><svg viewBox="0 0 1440 60" preserveAspectRatio="none" style="fill:var(--off-white);"><path d="M0,60 C400,0 1040,0 1440,60 Z"/></svg></div>
+
+<!-- NEC Structure -->
+<section class="section">
+  <div class="container">
+    <div class="section-head fade-up"><span class="eyebrow on-light">GOVERNANCE</span><h2>National Executive Council</h2><p>JOGSOBA is governed by a National Executive Council (NEC) in accordance with its constitution (last amended May 3, 2025). The NEC manages the day-to-day affairs of the association across all sets and branches.</p></div>
+    <div class="col3">
+      <div class="card accent-purple card-hover fade-up"><h4 style="font-size:16px;color:var(--purple);margin-bottom:8px;">National President</h4><p style="font-size:14px;color:var(--text-muted);">Heads the association, presides over all meetings, represents JOGSOBA at key stakeholder events, and has a casting vote in addition to his ordinary vote.</p></div>
+      <div class="card accent-purple card-hover fade-up"><h4 style="font-size:16px;color:var(--purple);margin-bottom:8px;">VP1 — Nigeria</h4><p style="font-size:14px;color:var(--text-muted);">Presides over meetings in the National President's absence and attends PTA meetings to harmonize school and alumni activities.</p></div>
+      <div class="card accent-purple card-hover fade-up"><h4 style="font-size:16px;color:var(--purple);margin-bottom:8px;">VP2 — North America/Canada</h4><p style="font-size:14px;color:var(--text-muted);">President of JOGSOBA America/Canada. Liaison between North American members and the NEC. Attends NEC meetings at least once physically per year.</p></div>
+      <div class="card accent-green card-hover fade-up"><h4 style="font-size:16px;color:var(--green);margin-bottom:8px;">National Secretary</h4><p style="font-size:14px;color:var(--text-muted);">Handles all secretarial duties, keeps the member directory, and maintains the electronic portal of the Association — making this platform directly tied to the constitution.</p></div>
+      <div class="card accent-green card-hover fade-up"><h4 style="font-size:16px;color:var(--green);margin-bottom:8px;">National Treasurer &amp; Fin. Sec.</h4><p style="font-size:14px;color:var(--text-muted);">Collects all dues, manages the association's finances, and reports to the AGM with audited accounts every year.</p></div>
+      <div class="card accent-gold card-hover fade-up"><h4 style="font-size:16px;color:#7A5A00;margin-bottom:8px;">3 Ex-Officio Members + Legal + Auditor + Principal(s)</h4><p style="font-size:14px;color:var(--text-muted);">Advisory and accountability roles within the NEC. The school principal sits on the NEC as a direct link between the school and the alumni body.</p></div>
+    </div>
+    <div style="margin-top:28px;"><a href="admin.html" class="btn btn-purple btn-sm">Preview the NEC Admin Panel →</a></div>
+  </div>
+</section>
+
+<!-- Alumni Directory -->
+<section class="section bg-off2" id="directory">
+  <div class="container">
+    <div class="section-head fade-up" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:28px;">
+      <div><span class="eyebrow on-light">THE DIRECTORY</span><h2 style="margin-top:8px;">Old boys, by graduating set</h2></div>
+      <span class="demo-badge">Fictional names — demo only</span>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-chip active" data-filter="all">All sets</button>
+      <button class="filter-chip" data-filter="80s">1980s</button>
+      <button class="filter-chip" data-filter="90s">1990s</button>
+      <button class="filter-chip" data-filter="00s">2000s</button>
+      <button class="filter-chip" data-filter="10s">2010s</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;" id="dir-grid">
+      <div class="card card-hover fade-up" data-tags="80s"><div style="display:flex;gap:13px;align-items:flex-start;"><div style="width:44px;height:44px;border-radius:50%;background:var(--off-white-2);color:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0;border:1.5px solid rgba(107,45,143,0.15);">NO</div><div><div style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);">Niyi Osagbemi</div><div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Teacher · Ijebu Ode</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-top:5px;">Set of 1989</div></div></div></div>
+      <div class="card card-hover fade-up" data-tags="90s"><div style="display:flex;gap:13px;align-items:flex-start;"><div style="width:44px;height:44px;border-radius:50%;background:var(--off-white-2);color:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0;border:1.5px solid rgba(107,45,143,0.15);">FO</div><div><div style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);">Funke Ogunleye</div><div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Civil Engineer · Lagos</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-top:5px;">Set of 1994</div></div></div></div>
+      <div class="card card-hover fade-up" data-tags="90s"><div style="display:flex;gap:13px;align-items:flex-start;"><div style="width:44px;height:44px;border-radius:50%;background:var(--off-white-2);color:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0;border:1.5px solid rgba(107,45,143,0.15);">AB</div><div><div style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);">Adewale Bankole</div><div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Software Engineer · Toronto</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-top:5px;">Set of 1996</div></div></div></div>
+      <div class="card card-hover fade-up" data-tags="00s"><div style="display:flex;gap:13px;align-items:flex-start;"><div style="width:44px;height:44px;border-radius:50%;background:var(--off-white-2);color:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0;border:1.5px solid rgba(107,45,143,0.15);">TA</div><div><div style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);">Tunde Adeyemi</div><div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Physician · Abeokuta</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-top:5px;">Set of 2003</div></div></div></div>
+      <div class="card card-hover fade-up" data-tags="00s"><div style="display:flex;gap:13px;align-items:flex-start;"><div style="width:44px;height:44px;border-radius:50%;background:var(--off-white-2);color:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0;border:1.5px solid rgba(107,45,143,0.15);">KO</div><div><div style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);">Kunle Oyelaran</div><div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Marketing Lead · Lagos</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-top:5px;">Set of 2007</div></div></div></div>
+      <div class="card card-hover fade-up" data-tags="10s"><div style="display:flex;gap:13px;align-items:flex-start;"><div style="width:44px;height:44px;border-radius:50%;background:var(--off-white-2);color:var(--purple);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:14px;flex-shrink:0;border:1.5px solid rgba(107,45,143,0.15);">DS</div><div><div style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text-dark);">Damilola Sodipo</div><div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Data Analyst · London</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-top:5px;">Set of 2014</div></div></div></div>
+    </div>
+    <style>#dir-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; } @media(max-width:860px){#dir-grid{grid-template-columns:1fr 1fr;}} @media(max-width:520px){#dir-grid{grid-template-columns:1fr;}}</style>
+  </div>
+</section>
+
+<!-- Become a member -->
+<section class="section" id="join">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;" class="fade-up">
+      <div>
+        <span class="eyebrow on-light">BECOME A MEMBER</span>
+        <h2 style="margin-top:10px;margin-bottom:16px;">Register as a JOGSOBA member</h2>
+        <p style="font-size:15.5px;color:var(--text-muted);line-height:1.75;margin-bottom:20px;">Any old boy or girl who attended Ijebu-Ode Grammar School for at least one year is eligible for full membership (Article 4.1 of the constitution). Registration is reviewed by your Set President before your profile appears in the directory.</p>
+        <div class="card accent-gold" style="margin-bottom:20px;">
+          <div class="lr"><div><h4>Full membership</h4><p>Open to all old students who attended for at least one year</p></div><span class="pill pill-green">Open</span></div>
+          <div class="lr"><div><h4>Honorary membership</h4><p>For past principals, VPs and public-spirited contributors. Conferred at AGM.</p></div><span class="pill pill-purple">By NEC</span></div>
+        </div>
+        <a href="constitution.html#art4" class="btn btn-ghost-purple btn-sm">Read membership rules in the constitution →</a>
+      </div>
+      <div class="member-form">
+        <h3>Register your interest</h3>
+        <p>Fill in your details below. Your Set President will verify and approve your registration before it goes live.</p>
+        <div class="ff"><label>Full name</label><input type="text" placeholder="e.g. Oluwaseun Adeyemi"></div>
+        <div class="ff"><label>Email address</label><input type="email" placeholder="your@email.com"></div>
+        <div class="ff"><label>Graduating set (year)</label><input type="text" placeholder="e.g. 1996"></div>
+        <div class="ff"><label>Location (city &amp; country)</label><input type="text" placeholder="e.g. Lagos, Nigeria"></div>
+        <div class="ff"><label>Current occupation</label><input type="text" placeholder="e.g. Civil engineer"></div>
+        <div class="ff"><label>Brief message to your Set President (optional)</label><textarea placeholder="Anything that helps verify you're from that set — classmates you remember, teachers, etc."></textarea></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="submitMembership()">Submit registration</button>
+        <div class="alert alert-ok" id="member-success">✓ Registration submitted — your Set President will review and confirm within a few days.</div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:14px;">Your personal details are never shown publicly without your consent. Contact details are visible only to NEC officers and your Set President.</p>
+      </div>
+    </div>
+    <style>@media(max-width:860px){.member-form+*,.member-form{grid-column:1;} div.fade-up>div:first-child+div{grid-column:1;}} </style>
+  </div>
+</section>
+
+<!-- Regional chapters + Events -->
+<section class="section bg-purple" id="events">
+  <div class="container">
+    <div class="col2">
+      <div class="fade-up">
+        <span class="eyebrow">REGIONAL CHAPTERS</span>
+        <h2 style="color:var(--on-dark);margin-top:10px;margin-bottom:20px;">JOGSOBA around the world</h2>
+        <div class="card on-dark" style="margin-bottom:14px;"><div class="lr" style="border-color:rgba(255,255,255,0.1);"><div><h4 style="color:var(--on-dark);">JOGSOBA North America</h4><p style="color:var(--on-dark-muted);">President = VP2 (North America/Canada) · Active chapter</p></div><a href="https://www.jogsobanorthamerica.com/" target="_blank" rel="noopener" style="font-size:13px;font-weight:600;color:var(--gold-light);white-space:nowrap;">Visit site ↗</a></div></div>
+        <div class="card on-dark" style="margin-bottom:14px;"><div class="lr" style="border-color:rgba(255,255,255,0.1);"><div><h4 style="color:var(--on-dark);">JOGSOBA Europe / UK</h4><p style="color:var(--on-dark-muted);">President = VP3 (Europe/UK) · Chapter active</p></div><span class="pill pill-slate">Placeholder</span></div></div>
+        <div class="card on-dark"><div class="lr" style="border-color:rgba(255,255,255,0.1);"><div><h4 style="color:var(--on-dark);">JOGSOBA Lagos &amp; Southwest</h4><p style="color:var(--on-dark-muted);">Largest local branch · Based in Lagos</p></div><span class="pill pill-slate">Placeholder</span></div></div>
+      </div>
+      <div class="fade-up">
+        <span class="eyebrow">EVENTS &amp; REUNIONS</span>
+        <h2 style="color:var(--on-dark);margin-top:10px;margin-bottom:20px;">Coming together</h2>
+        <div class="card on-dark" style="margin-bottom:14px;"><span class="pill pill-gold" style="margin-bottom:10px;display:inline-flex;">Demo event</span><h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--on-dark);margin-bottom:5px;">Set of 1996 — 30th anniversary reunion</h4><p style="font-size:13.5px;color:var(--on-dark-muted);">Ijebu Ode · June 2026 · 12 RSVPs so far</p></div>
+        <div class="card on-dark" style="margin-bottom:14px;"><span class="pill pill-slate" style="margin-bottom:10px;display:inline-flex;">Upcoming · demo</span><h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--on-dark);margin-bottom:5px;">Founder's Day — January 2027</h4><p style="font-size:13.5px;color:var(--on-dark-muted);">Annual gathering open to all sets · School grounds</p></div>
+        <div class="card on-dark"><span class="pill pill-slate" style="margin-bottom:10px;display:inline-flex;">Recurring · demo</span><h4 style="font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--on-dark);margin-bottom:5px;">Quarterly virtual NEC meeting</h4><p style="font-size:13.5px;color:var(--on-dark-muted);">NEC meets at least once every 3 months per the constitution</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand"><img src="img/school-crest.jpg" alt="JOGS crest" class="brand-crest" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid rgba(212,160,23,0.4);"><p>Ijebu-Ode Grammar School — shaping students into leaders since January 20, 1913.</p><div class="footer-motto">"Non Nobis Domine"</div></div><div class="footer-col"><h5>The School</h5><a href="about.html">About &amp; History</a><a href="academics.html">Academics</a><a href="students.html">Student Life</a><a href="news.html">News &amp; Events</a></div><div class="footer-col"><h5>JOGSOBA</h5><a href="jogsoba.html">About JOGSOBA</a><a href="jogsoba.html#join">Become a Member</a><a href="jogsoba.html#directory">Alumni Directory</a><a href="constitution.html">Constitution</a><a href="jogsoba.html#events">Events &amp; Reunions</a><a href="https://www.jogsobanorthamerica.com/" target="_blank" rel="noopener">JOGSOBA North America ↗</a></div><div class="footer-col"><h5>Admin</h5><a href="admin.html">Admin Console</a><a href="admin.html">National Body (NEC)</a><a href="admin.html">Set Presidents</a><a href="admin.html">School Staff Login</a></div></div><div class="footer-bottom"><span>© 2026 Ijebu-Ode Grammar School. Prototype demo — not yet live.</span><span>Built by a serving corps member · <a href="https://www.linkedin.com/in/akingbola-samuel-063058250/" target="_blank" rel="noopener">AKINGBOLA SAMUEL</a> · NYSC CDS Project</span></div></div></footer>
+<script src="js/main.js"></script>
+<script>
+function submitMembership(){
+  var n=document.querySelector('.member-form input');
+  var s=document.getElementById('member-success');
+  if(!n||!n.value.trim()){alert('Please fill in your full name to continue.');return;}
+  if(s){s.style.display='block';setTimeout(function(){s.style.display='none';},5000);}
+}
+</script>
+</body>
+</html>

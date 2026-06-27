@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Console — JOGSOBA Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .tier-info { background:var(--white); border:1px solid rgba(43,44,110,0.09); border-radius:var(--radius); padding:16px 20px; margin-bottom:22px; display:flex; align-items:center; gap:14px; box-shadow:var(--shadow-sm); }
+  .tier-badge { padding:5px 14px; border-radius:100px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; white-space:nowrap; }
+  .tier-badge.nec   { background:rgba(43,44,110,0.1); color:var(--purple); }
+  .tier-badge.set   { background:rgba(30,92,42,0.1); color:var(--green); }
+  .tier-badge.admin { background:rgba(240,190,42,0.2); color:#7A5C00; }
+  .tier-info p { font-size:13.5px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div class="demo-ribbon">PROTOTYPE DEMO — For review by JOGSOBA National Body &amp; School Leadership. <strong>Not yet live.</strong></div>
+
+<div class="nav-overlay" id="nav-overlay"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog" aria-label="Navigation menu">
+  <div class="offcanvas-bg" aria-hidden="true"></div>
+  <div class="offcanvas-head">
+    <span style="font-family:var(--font-display);font-size:15px;color:var(--text-on-purple);">JOGSOBA</span>
+    <button class="offcanvas-close" id="offcanvas-close" aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="offcanvas-nav">
+    <a href="index.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+    <a href="about.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>About &amp; History</a>
+    <a href="alumni.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Old Boys · JOGSOBA</a>
+    <a href="students.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/><path d="M8 8h8M8 12h8"/></svg>Students</a>
+    <a href="constitution.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Constitution</a>
+    <a href="admin.html" class="active"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>Admin Console</a>
+  </nav>
+  <div class="offcanvas-cta">
+    <a href="admin.html" class="btn btn-outline-light btn-sm" style="justify-content:center;">Staff / Executive Login</a>
+    <a href="alumni.html#join" class="btn btn-yellow btn-sm" style="justify-content:center;">Join JOGSOBA</a>
+  </div>
+</aside>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="img/school-crest.jpg" alt="JOGSOBA crest" class="brand-crest">
+      <span class="brand-text"><span class="name">Ijebu-Ode Grammar School</span><span class="sub">JOGSOBA · Est. Jan. 20, 1913</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="alumni.html">Old Boys · JOGSOBA</a><a href="students.html">Students</a><a href="constitution.html">Constitution</a><a href="admin.html" class="active">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <span style="font-size:13px; color:var(--text-on-purple-muted); display:flex; align-items:center; gap:6px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#3ACE6A;flex-shrink:0;"></span>Demo mode
+      </span>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div style="background:var(--purple); padding:28px 0 20px; border-bottom:1px solid rgba(255,255,255,0.08);">
+  <div class="container" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px;">
+    <div>
+      <p class="eyebrow" style="margin-bottom:6px;">ADMINISTRATION CONSOLE</p>
+      <h1 style="color:var(--text-on-purple); font-size:24px;">Three-tier governance dashboard</h1>
+      <p style="color:var(--text-on-purple-muted); font-size:14px; margin-top:6px;">Switch between the three admin roles to see what each tier can do. In production, each login is locked to its own view.</p>
+    </div>
+    <span class="demo-badge">All data is fictional</span>
+  </div>
+</div>
+
+<div style="padding:36px 0 60px; background:var(--off-white);">
+  <div class="container header-inner">
+
+    <!-- Tier switcher -->
+    <div style="margin-bottom:28px;">
+      <p style="font-size:13px; font-weight:600; color:var(--text-muted); margin-bottom:12px; text-transform:uppercase; letter-spacing:0.08em;">Preview as:</p>
+      <div class="tier-switcher">
+        <button class="tier-btn active" onclick="switchTier('nec', this)">🏛 National Body (NEC)</button>
+        <button class="tier-btn" onclick="switchTier('set', this)">📋 Set President</button>
+        <button class="tier-btn" onclick="switchTier('school', this)">🏫 School Administration</button>
+      </div>
+    </div>
+
+    <!-- ═══════════ TIER 1: NATIONAL BODY (NEC) ═══════════ -->
+    <div class="tier-panel active" id="tier-nec">
+      <div class="tier-info">
+        <span class="tier-badge nec">Tier 1 — NEC</span>
+        <p>Full platform authority. The National President, National Secretary, and designated NEC officers see this view. Governs all sets, all branches, and the full member directory.</p>
+      </div>
+
+      <div class="tile-grid">
+        <div class="tile"><div class="num">184</div><div class="label">Total registered alumni</div><div class="delta">+12 this month</div></div>
+        <div class="tile"><div class="num">8</div><div class="label">Pending verifications (all sets)</div><div class="delta warn">Across 4 sets</div></div>
+        <div class="tile"><div class="num">3</div><div class="label">Active subsidiary chapters</div><div class="delta">NG · NA · EU/UK</div></div>
+        <div class="tile"><div class="num">₦420k</div><div class="label">Dues received this year · demo</div><div class="delta">Financial Secretary view</div></div>
+      </div>
+
+      <div class="console-wrap">
+        <aside class="sidebar">
+          <div class="sidebar-label">NEC Governance</div>
+          <button class="sidebar-link active" onclick="switchPanel('nec-overview', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('nec-sets', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Manage Set Presidents
+            <span style="margin-left:auto;background:var(--yellow);color:var(--purple-dark);font-size:11px;font-weight:700;padding:2px 7px;border-radius:100px;">3 new</span>
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('nec-directory', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M4 4h16v16H4z"/><path d="M9 9h6M9 14h6M9 4v16"/></svg>Full member directory
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('nec-announce', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>National announcements
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('nec-constitution', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Constitution &amp; docs
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('nec-finance', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Dues &amp; finance
+          </button>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-label">Platform</div>
+          <button class="sidebar-link" onclick="switchPanel('nec-activity', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Activity feed
+          </button>
+        </aside>
+
+        <div>
+          <div class="console-panel active" id="panel-nec-overview">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">NEC overview</h2>
+            <div class="card" style="margin-bottom:18px;">
+              <div class="list-row"><div><h4>Verify alumni registrations (all sets)</h4><p>NEC can approve any registration. Set Presidents handle their own sets first — NEC is the override.</p></div><span class="pill pill-yellow">8 pending</span></div>
+              <div class="list-row"><div><h4>Appoint or reassign Set Presidents</h4><p>When a new set forms or a presidency becomes vacant, NEC assigns from that set's members.</p></div><span class="pill pill-green">Active</span></div>
+              <div class="list-row"><div><h4>Publish national JOGSOBA announcements</h4><p>Goes to all members — alumni, current students, school staff, all chapters.</p></div><span class="pill pill-green">Active</span></div>
+              <div class="list-row"><div><h4>Manage and publish the constitution</h4><p>NEC controls the published version — amendments ratified at AGM before publishing here.</p></div><span class="pill pill-purple">2025 version live</span></div>
+              <div class="list-row"><div><h4>Monitor dues and financial overview</h4><p>National Financial Secretary's view — track which sets have paid annual dues for the current year.</p></div><span class="pill pill-slate">Demo data</span></div>
+              <div class="list-row"><div><h4>Suspend or reinstate member accounts</h4><p>Final authority on account status — escalated from Set Presidents or school admin.</p></div><span class="pill pill-slate">Available</span></div>
+            </div>
+            <div class="card" style="background:var(--purple);border:none;">
+              <p class="eyebrow" style="margin-bottom:8px;">WHY NEC SITS ABOVE SET PRESIDENTS</p>
+              <p style="color:var(--text-on-purple-muted);font-size:14px;">Article 5.1 of the constitution: <em>"The Association shall be the supreme body for all members and its decisions shall be final and binding on all members."</em> The NEC is the day-to-day arm of that authority. Set Presidents operate under it, not alongside it.</p>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-nec-sets">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:6px;">Manage Set Presidents</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;">Each set's president is assigned here by NEC. They then manage their own set's verifications and events independently.</p>
+            <div class="verify-card">
+              <div><h4>Set of 1996 — President: Adewale Bankole</h4><p>Toronto, Canada · Assigned Jan 2024 · 14 members verified</p></div>
+              <div class="verify-actions"><button class="btn-approve" onclick="approveCard(this)">Active ✓</button><button class="btn-query" onclick="queryCard(this)">Reassign</button></div>
+            </div>
+            <div class="verify-card">
+              <div><h4>Set of 2003 — President: Tunde Adeyemi</h4><p>Abeokuta, Nigeria · Assigned Mar 2024 · 9 members verified</p></div>
+              <div class="verify-actions"><button class="btn-approve" onclick="approveCard(this)">Active ✓</button><button class="btn-query" onclick="queryCard(this)">Reassign</button></div>
+            </div>
+            <div class="verify-card" style="border-color:rgba(240,190,42,0.4); background:rgba(240,190,42,0.04);">
+              <div><h4>Set of 2014 — No President assigned</h4><p>3 members registered, awaiting a Set President to be designated by NEC</p></div>
+              <div class="verify-actions"><button class="btn-query" onclick="queryCard(this)">Assign President</button></div>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-nec-directory">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Full member directory — NEC view</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;">NEC sees all members across all sets including contact details (visible to NEC officers only, not public).</p>
+            <div class="card"><div class="list-row"><div><h4>Adewale Bankole · Set of 1996</h4><p>Toronto · Software Engineer · adewale@demo.test</p></div><span class="pill pill-green">Verified</span></div><div class="list-row"><div><h4>Tunde Adeyemi · Set of 2003</h4><p>Abeokuta · Physician · tunde@demo.test</p></div><span class="pill pill-green">Verified</span></div><div class="list-row"><div><h4>Damilola Sodipo · Set of 2014</h4><p>London · Data Analyst · dami@demo.test</p></div><span class="pill pill-yellow">Pending set president</span></div><div class="list-row"><div><h4>Niyi Osagbemi · Set of 1989</h4><p>Ijebu Ode · Teacher · pending verification</p></div><span class="pill pill-slate">Unverified</span></div></div>
+          </div>
+
+          <div class="console-panel" id="panel-nec-announce">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:6px;">Post a national JOGSOBA announcement</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:22px;">Goes to all members, all chapters, and the homepage. Only NEC officers can post at national level.</p>
+            <div class="card">
+              <div class="form-field"><label>Announcement type</label><select><option>General notice</option><option>AGM / meeting notice</option><option>Financial circular</option><option>Election notice</option><option>Condolence / welfare</option></select></div>
+              <div class="form-field"><label>Title</label><input type="text" placeholder="e.g. Notice of Annual General Meeting — March 2027"></div>
+              <div class="form-field"><label>Body</label><textarea placeholder="Write the announcement here..."></textarea></div>
+              <div class="form-field"><label>Audience</label><select><option>All members — national</option><option>NEC only</option><option>Set Presidents only</option><option>North America chapter</option></select></div>
+              <div style="display:flex;gap:12px;margin-top:4px;"><button class="btn btn-yellow" onclick="postAnnouncement()">Publish</button><button class="btn btn-outline-purple">Save draft</button></div>
+              <div class="alert alert-success" id="post-success">✓ Published — announcement is live for all members.</div>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-nec-constitution">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Constitution &amp; governing documents</h2>
+            <div class="card"><div class="list-row"><div><h4>JOGSOBA Constitution — 1996 (as amended May 3, 2025)</h4><p>Current published version · Supreme document</p></div><span class="pill pill-green">Published</span></div><div class="list-row"><div><h4>Proposed amendment — Article 9 election procedure</h4><p>Draft · Pending AGM ratification</p></div><span class="pill pill-yellow">Draft</span></div></div>
+            <a href="constitution.html" class="btn btn-outline-purple btn-sm" style="margin-top:16px;display:inline-flex;">View published constitution →</a>
+          </div>
+
+          <div class="console-panel" id="panel-nec-finance">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Dues &amp; financial overview · demo</h2>
+            <div class="card"><div class="list-row"><div><h4>Set of 1996</h4><p>Annual dues: ₦50,000</p></div><span class="pill pill-green">Paid · 2026</span></div><div class="list-row"><div><h4>Set of 2003</h4><p>Annual dues: ₦50,000</p></div><span class="pill pill-green">Paid · 2026</span></div><div class="list-row"><div><h4>Set of 2014</h4><p>Annual dues: ₦50,000</p></div><span class="pill pill-yellow">Partial</span></div><div class="list-row"><div><h4>Set of 1989</h4><p>Annual dues: ₦50,000</p></div><span class="pill pill-red">Unpaid · 2026</span></div></div>
+          </div>
+
+          <div class="console-panel" id="panel-nec-activity">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Platform activity feed</h2>
+            <div class="card">
+              <div class="activity-row"><div class="act-avi">AB</div><p><strong>Adewale Bankole</strong> (Set of 1996, Set President) approved 2 new members from his set.</p><time>1 hr ago</time></div>
+              <div class="activity-row"><div class="act-avi">KO</div><p><strong>Kolade Ajayi</strong> submitted a registration for Set of 2014 — awaiting Set President assignment.</p><time>3 hrs ago</time></div>
+              <div class="activity-row"><div class="act-avi" style="background:rgba(240,190,42,0.15);color:#7A5C00;">NS</div><p><strong>National Secretary</strong> updated the published constitution to the May 2025 amendment.</p><time>Yesterday</time></div>
+              <div class="activity-row"><div class="act-avi">DS</div><p><strong>Damilola Sodipo</strong> (Set of 2014) registered and is awaiting a Set President to verify.</p><time>2 days ago</time></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ TIER 2: SET PRESIDENT ═══════════ -->
+    <div class="tier-panel" id="tier-set">
+      <div class="tier-info">
+        <span class="tier-badge set">Tier 2 — Set President</span>
+        <p>One per graduating set. Sees only their own set's members and events. Cannot access other sets' data. This is the tier the old boys said was missing — the VP can't know every alumnus, but the Set President can.</p>
+      </div>
+
+      <div class="tile-grid">
+        <div class="tile"><div class="num">14</div><div class="label">Verified members in Set of 1996</div><div class="delta">Your set</div></div>
+        <div class="tile"><div class="num">3</div><div class="label">Pending verifications for your set</div><div class="delta warn">Needs your review</div></div>
+        <div class="tile"><div class="num">2</div><div class="label">Open mentorship offers from your set</div><div class="delta">Active</div></div>
+        <div class="tile"><div class="num">1</div><div class="label">Upcoming reunion event</div><div class="delta">30th anniversary</div></div>
+      </div>
+
+      <div class="console-wrap">
+        <aside class="sidebar">
+          <div class="sidebar-label">Set of 1996</div>
+          <button class="sidebar-link active" onclick="switchPanel('set-verify', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Verify my set members
+            <span style="margin-left:auto;background:var(--yellow);color:var(--purple-dark);font-size:11px;font-weight:700;padding:2px 7px;border-radius:100px;">3</span>
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('set-directory', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>My set's directory
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('set-events', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Set events &amp; reunions
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('set-mentor', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>Mentorship offers
+          </button>
+        </aside>
+
+        <div>
+          <div class="console-panel active" id="panel-set-verify">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:6px;">Verify Set of 1996 registrations</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;">Only you can confirm that these people actually graduated with your set. Approved profiles go live in the public directory.</p>
+            <div class="verify-card">
+              <div><h4>Emmanuel Okafor</h4><p>Claims: Set of 1996 · Electrical engineer, Lagos · emmanuel@demo.test</p></div>
+              <div class="verify-actions"><button class="btn-approve" onclick="approveCard(this)">Approve</button><button class="btn-query" onclick="queryCard(this)">Query</button><button class="btn-reject" onclick="rejectCard(this)">Reject</button></div>
+            </div>
+            <div class="verify-card">
+              <div><h4>Remi Afolabi</h4><p>Claims: Set of 1996 · Banker, Ibadan · remi@demo.test</p></div>
+              <div class="verify-actions"><button class="btn-approve" onclick="approveCard(this)">Approve</button><button class="btn-query" onclick="queryCard(this)">Query</button><button class="btn-reject" onclick="rejectCard(this)">Reject</button></div>
+            </div>
+            <div class="verify-card">
+              <div><h4>Seun Oluwole</h4><p>Claims: Set of 1996 · Accountant, Abuja · seun@demo.test</p></div>
+              <div class="verify-actions"><button class="btn-approve" onclick="approveCard(this)">Approve</button><button class="btn-query" onclick="queryCard(this)">Query</button><button class="btn-reject" onclick="rejectCard(this)">Reject</button></div>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-set-directory">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Set of 1996 — verified members</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;">You see full contact details for your set. Other sets' details are not visible to you.</p>
+            <div class="card"><div class="list-row"><div><h4>Adewale Bankole</h4><p>Toronto · Software Engineer · Set President</p></div><span class="pill pill-purple">President</span></div><div class="list-row"><div><h4>Funke Ogunleye</h4><p>Lagos · Civil Engineer</p></div><span class="pill pill-green">Verified</span></div><div class="list-row"><div><h4>Niyi Adegoke</h4><p>London · Accountant</p></div><span class="pill pill-green">Verified</span></div></div>
+          </div>
+
+          <div class="console-panel" id="panel-set-events">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Set of 1996 — events &amp; reunions</h2>
+            <div class="card"><div class="list-row"><div><h4>30th Anniversary Reunion · demo</h4><p>Ijebu Ode · June 2026 · 12 RSVPs so far</p></div><span class="pill pill-green">Active</span></div></div>
+            <button class="btn btn-yellow btn-sm" style="margin-top:16px;">Create a new set event</button>
+          </div>
+
+          <div class="console-panel" id="panel-set-mentor">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Mentorship offers from Set of 1996</h2>
+            <div class="card"><div class="list-row"><div><h4>Software internship — remote</h4><p>Posted by Adewale Bankole</p></div><span class="pill pill-green">Open</span></div><div class="list-row"><div><h4>WAEC maths tutoring — Saturdays</h4><p>Posted by Funke Ogunleye</p></div><span class="pill pill-green">Open</span></div></div>
+            <button class="btn btn-yellow btn-sm" style="margin-top:16px;">Post a new offer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ TIER 3: SCHOOL ADMINISTRATION ═══════════ -->
+    <div class="tier-panel" id="tier-school">
+      <div class="tier-info">
+        <span class="tier-badge admin">Tier 3 — School Admin</span>
+        <p>Principal and Vice Principal. Scoped strictly to school affairs — announcements for current students, resource approvals, admissions info. JOGSOBA member data is not visible to this tier.</p>
+      </div>
+
+      <div class="tile-grid">
+        <div class="tile"><div class="num">312</div><div class="label">Student resource downloads this term</div><div class="delta">+48 this week</div></div>
+        <div class="tile"><div class="num">2</div><div class="label">Resource uploads pending approval</div><div class="delta warn">Review needed</div></div>
+        <div class="tile"><div class="num">5</div><div class="label">Announcements published this term</div><div class="delta">By staff</div></div>
+        <div class="tile"><div class="num">3</div><div class="label">JOGSOBA mentorship offers available</div><div class="delta">For students</div></div>
+      </div>
+
+      <div class="console-wrap">
+        <aside class="sidebar">
+          <div class="sidebar-label">School Admin</div>
+          <button class="sidebar-link active" onclick="switchPanel('school-announce', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>Post announcement
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('school-resources', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>Resource approvals
+            <span style="margin-left:auto;background:var(--yellow);color:var(--purple-dark);font-size:11px;font-weight:700;padding:2px 7px;border-radius:100px;">2</span>
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('school-admissions', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Admissions info
+          </button>
+          <button class="sidebar-link" onclick="switchPanel('school-jogsoba', this)">
+            <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>JOGSOBA summary
+          </button>
+        </aside>
+
+        <div>
+          <div class="console-panel active" id="panel-school-announce">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:6px;">Post a school announcement</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;">Appears on the homepage and student portal. No developer needed.</p>
+            <div class="card">
+              <div class="form-field"><label>Type</label><select><option>General notice</option><option>Resumption / holiday</option><option>Examination timetable</option><option>School event</option></select></div>
+              <div class="form-field"><label>Title</label><input type="text" id="ann-title" placeholder="e.g. Third term resumption date — 2026"></div>
+              <div class="form-field"><label>Body</label><textarea id="ann-body" placeholder="Write your announcement here..."></textarea></div>
+              <div class="form-field"><label>Audience</label><select><option>All (students, parents, alumni)</option><option>Students and parents only</option><option>Staff only</option></select></div>
+              <div style="display:flex;gap:12px;margin-top:4px;"><button class="btn btn-yellow" onclick="postAnnouncement()">Publish now</button><button class="btn btn-outline-purple">Save draft</button></div>
+              <div class="alert alert-success" id="post-success">✓ Published — announcement is now live on the student portal and homepage.</div>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-school-resources">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:6px;">Resource upload approvals</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;">Teachers and JOGSOBA alumni can submit notes and past questions. You review before they appear in the student library.</p>
+            <div class="verify-card">
+              <div><h4>SS2 Chemistry — Organic reactions notes</h4><p>Submitted by Tunde Adeyemi (JOGSOBA, Set of 2003) · PDF, 1.2 MB · Tagged: Chemistry · SS2</p></div>
+              <div class="verify-actions"><button class="btn-approve" onclick="approveCard(this)">Approve</button><button class="btn-reject" onclick="rejectCard(this)">Return</button></div>
+            </div>
+            <div class="verify-card">
+              <div><h4>WAEC past questions 2019–2023 — Mathematics</h4><p>Submitted by Mr. T. Bello (Staff, Mathematics) · PDF, 3.8 MB · Tagged: Maths · SS3</p></div>
+              <div class="verify-actions"><button class="btn-approve" onclick="approveCard(this)">Approve</button><button class="btn-reject" onclick="rejectCard(this)">Return</button></div>
+            </div>
+          </div>
+
+          <div class="console-panel" id="panel-school-admissions">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">Admissions information</h2>
+            <div class="card"><div class="list-row"><div><h4>Admissions notice — 2026/2027 session</h4><p>Published · By VP Academic</p></div><span class="pill pill-green">Live</span></div><div class="list-row"><div><h4>Entry requirements update</h4><p>Draft · Pending review</p></div><span class="pill pill-yellow">Draft</span></div></div>
+            <button class="btn btn-yellow btn-sm" style="margin-top:16px;">Post new admissions notice</button>
+          </div>
+
+          <div class="console-panel" id="panel-school-jogsoba">
+            <h2 style="font-size:20px;color:var(--purple);margin-bottom:18px;">JOGSOBA activity summary</h2>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;">What the alumni side is doing that's visible to students — no personal alumni data shown here.</p>
+            <div class="card"><div class="list-row"><div><h4>3 open mentorship offers</h4><p>Students can browse and request via the student portal</p></div><a href="students.html" style="font-size:13px;color:var(--green);font-weight:600;">View →</a></div><div class="list-row"><div><h4>Set of 1996 reunion — June 2026</h4><p>Visiting the school during the reunion weekend</p></div><span class="pill pill-green">Confirmed</span></div><div class="list-row"><div><h4>2 resource submissions from alumni</h4><p>Awaiting your approval before going live</p></div><span class="pill pill-yellow">Pending</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container header-inner">
+    <div class="footer-grid">
+      <div><div class="brand" style="margin-bottom:14px;"><img src="img/school-crest.jpg" alt="JOGSOBA" class="brand-crest" style="width:38px;height:38px;"><span class="brand-text"><span class="name" style="color:var(--text-on-purple);font-size:15px;">Ijebu-Ode Grammar School</span></span></div><p style="font-size:13.5px;max-width:280px;">Together in Unity, Excellence &amp; Service since 1913.</p><p class="footer-motto">"Non Nobis Domine"</p></div>
+      <div><h5>Platform</h5><a href="about.html">About &amp; History</a><a href="students.html">Student Resources</a><a href="alumni.html">JOGSOBA Network</a><a href="constitution.html">Constitution</a><a href="admin.html">Admin Console</a></div>
+      <div><h5>Chapters</h5><a href="https://www.jogsobanorthamerica.com/" target="_blank" rel="noopener">JOGSOBA North America</a><a href="alumni.html">JOGSOBA Europe/UK</a><a href="alumni.html">JOGSOBA Lagos &amp; Ogun</a></div>
+      <div><h5>Governance</h5><a href="constitution.html">NEC Structure</a><a href="constitution.html">Membership</a><a href="constitution.html">Elections</a><a href="admin.html">Admin Login</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ijebu-Ode Grammar School Old Boys' Association. Prototype — not yet live.</span>
+      <span>Built by a serving corps member · <a href="https://www.linkedin.com/in/akingbola-samuel-063058250/" target="_blank" rel="noopener">AKINGBOLA SAMUEL</a> · NYSC CDS Project</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

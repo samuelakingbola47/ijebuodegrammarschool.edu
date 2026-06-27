@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Constitution — JOGSOBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .toc { background:var(--white); border:1px solid rgba(43,44,110,0.09); border-radius:var(--radius); padding:24px 28px; margin-bottom:40px; box-shadow:var(--shadow-sm); }
+  .toc h3 { font-size:16px; color:var(--purple); margin-bottom:14px; }
+  .toc ol { padding-left:18px; }
+  .toc li { margin-bottom:6px; }
+  .toc a  { font-size:14px; color:var(--text-muted); }
+  .toc a:hover { color:var(--purple); }
+  .constitution-body { max-width: 820px; }
+  .constitution-article { margin-bottom: 40px; scroll-margin-top: 90px; }
+  .constitution-article h3 { font-size: 18px; color: var(--purple); margin-bottom: 12px; border-left: 4px solid var(--yellow); padding-left: 14px; }
+  .constitution-article p  { font-size: 15px; color: var(--text-dark); line-height: 1.8; margin-bottom: 10px; }
+  .constitution-article ol,
+  .constitution-article ul { padding-left: 22px; margin: 10px 0 14px; }
+  .constitution-article li { font-size: 15px; color: var(--text-dark); line-height: 1.8; margin-bottom: 8px; }
+  .constitution-article h4 { font-size: 15.5px; color: var(--purple-2); margin: 18px 0 8px; font-family: var(--font-body); font-weight: 700; }
+  .preamble-box { background: var(--purple); color: var(--text-on-purple); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 40px; }
+  .preamble-box p { font-size: 15.5px; line-height: 1.85; color: var(--text-on-purple-muted); }
+  .preamble-box strong { color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<div class="demo-ribbon">PROTOTYPE DEMO — For review by JOGSOBA National Body &amp; School Leadership. <strong>Not yet live.</strong></div>
+
+<div class="nav-overlay" id="nav-overlay"></div>
+<aside class="offcanvas" id="offcanvas" role="dialog" aria-label="Navigation menu">
+  <div class="offcanvas-bg" aria-hidden="true"></div>
+  <div class="offcanvas-head">
+    <span style="font-family:var(--font-display);font-size:15px;color:var(--text-on-purple);">JOGSOBA</span>
+    <button class="offcanvas-close" id="offcanvas-close" aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="offcanvas-nav">
+    <a href="index.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</a>
+    <a href="about.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>About &amp; History</a>
+    <a href="alumni.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Old Boys · JOGSOBA</a>
+    <a href="students.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13.5"/><path d="M8 8h8M8 12h8"/></svg>Students</a>
+    <a href="constitution.html" class="active"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>Constitution</a>
+    <a href="admin.html"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 10h8M8 14h5"/></svg>Admin Console</a>
+  </nav>
+  <div class="offcanvas-cta">
+    <a href="admin.html" class="btn btn-outline-light btn-sm" style="justify-content:center;">Staff / Executive Login</a>
+    <a href="alumni.html#join" class="btn btn-yellow btn-sm" style="justify-content:center;">Join JOGSOBA</a>
+  </div>
+</aside>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="img/school-crest.jpg" alt="JOGSOBA crest" class="brand-crest">
+      <span class="brand-text"><span class="name">Ijebu-Ode Grammar School</span><span class="sub">JOGSOBA · Est. Jan. 20, 1913</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="alumni.html">Old Boys · JOGSOBA</a><a href="students.html">Students</a><a href="constitution.html" class="active">Constitution</a><a href="admin.html">Admin</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="admin.html" class="btn btn-outline-light btn-sm">Login</a>
+      <a href="alumni.html#join" class="btn btn-yellow btn-sm">Join JOGSOBA</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="page-head">
+  <div class="container header-inner">
+    <p class="eyebrow">GOVERNING DOCUMENT</p>
+    <h1>JOGSOBA Constitution</h1>
+    <p>1996 Constitution as amended — 3rd May, 2025. This is the supreme governing document of the Ijebu-Ode Grammar School Old Boys' Association.</p>
+  </div>
+</section>
+<svg class="wave on-purple" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="background:var(--purple);"><path d="M0,60 C360,0 1080,0 1440,60 L1440,60 L0,60 Z" fill="var(--off-white)"/></svg>
+
+<section class="section">
+  <div class="container header-inner">
+    <div style="display:grid; grid-template-columns: 280px 1fr; gap:36px; align-items:start;">
+
+      <!-- TOC sidebar -->
+      <div style="position:sticky; top:90px;">
+        <div class="toc">
+          <h3>Table of Contents</h3>
+          <ol>
+            <li><a href="#preamble">Preamble</a></li>
+            <li><a href="#art1">Article 1: Name</a></li>
+            <li><a href="#art2">Article 2: Registered Office</a></li>
+            <li><a href="#art3">Article 3: Aims &amp; Objectives</a></li>
+            <li><a href="#art4">Article 4: Membership</a></li>
+            <li><a href="#art5">Article 5: Subsidiary Associations</a></li>
+            <li><a href="#art6">Article 6: Management</a></li>
+            <li><a href="#art7">Article 7: NEC Membership</a></li>
+            <li><a href="#art8">Article 8: NWC</a></li>
+            <li><a href="#art9">Article 9: Elections</a></li>
+            <li><a href="#art10">Article 10: Vacancy</a></li>
+            <li><a href="#art11">Article 11: Bye Election</a></li>
+            <li><a href="#art12">Article 12: Finance</a></li>
+            <li><a href="#art13">Article 13: Bank Accounts</a></li>
+            <li><a href="#art14">Article 14: Disbursement</a></li>
+            <li><a href="#art15">Article 15: Trustees</a></li>
+            <li><a href="#art16">Article 16: Powers of Trustees</a></li>
+            <li><a href="#art17">Article 17: Common Seal</a></li>
+            <li><a href="#art18">Article 18: Meetings</a></li>
+            <li><a href="#art19">Article 19: Quorum</a></li>
+            <li><a href="#art20">Article 20: Voting Rights</a></li>
+            <li><a href="#art21">Article 21: External Auditor</a></li>
+            <li><a href="#art22">Article 22: Amendments</a></li>
+            <li><a href="#art23">Article 23: Commencement</a></li>
+          </ol>
+        </div>
+        <div class="card" style="background:var(--purple); border:none; padding:20px;">
+          <p class="eyebrow" style="margin-bottom:8px;">DOCUMENT STATUS</p>
+          <p style="color:var(--text-on-purple-muted); font-size:13.5px; margin-bottom:12px;">Original: 1996<br>Last amended: 3rd May, 2025<br>Supreme over all subsidiary constitutions.</p>
+          <span class="pill pill-green">Current version</span>
+        </div>
+      </div>
+
+      <!-- Constitution body -->
+      <div class="constitution-body">
+
+        <div class="preamble-box fade-up" id="preamble">
+          <p class="eyebrow" style="margin-bottom:12px;">PREAMBLE</p>
+          <p>We, the old students of <strong>IJEBU-ODE Grammar School, IJEBU-ODE</strong>, having realized that:</p>
+          <ol style="padding-left:20px; margin-top:12px;">
+            <li>we share a common educational foundation and heritage,</li>
+            <li>by coming together, we shall be fostering mutually beneficial social and professional interactions amongst our members and, having a firm belief that such interactions will contribute to the educational advancement of our Alma Mater and the Country in diverse ways,</li>
+          </ol>
+          <p style="margin-top:12px;">hereby resolve to form ourselves into an Association.</p>
+          <p style="margin-top:10px;"><strong>This Constitution shall be supreme to any other Constitution by any Set, Club, Chapter or Branch.</strong></p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art1">
+          <h3>Article 1: The Name</h3>
+          <p>The Association shall be called <strong>IJEBU-ODE GRAMMAR SCHOOL OLD BOYS' ASSOCIATION, (I.O.G.S.O.B.A.) aka JOGSOBA</strong>, (hereinafter referred to as "The Association").</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art2">
+          <h3>Article 2: Registered Office</h3>
+          <p>The National Secretariat of the Association shall be at <strong>IJEBU-ODE GRAMMAR SCHOOL, IJEBU-ODE</strong> (hereinafter referred to as "The School").</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art3">
+          <h3>Article 3: Aims and Objectives</h3>
+          <p>The aims of the Association shall be:</p>
+          <ol>
+            <li>To provide a common forum for all old students to deliberate on matters concerning them and the Alma Mater.</li>
+            <li>To take up such matters with the appropriate agency/authority for the progress of the Alma Mater and the mutual benefit of the members.</li>
+            <li>To serve as an interface between past and present students of the School, as well as the Management of the school.</li>
+            <li>To provide a medium by which interest in the school shall be generated, promoted and sustained among members.</li>
+            <li>To generate selfless love among members; and between members and the Alma Mater.</li>
+            <li>To meet, deliberate and formulate plans and measures deemed suitable to advance the betterment and progress of members and the school.</li>
+            <li>To help the school in maintaining the high academic and moral standards for which it is noted.</li>
+            <li>To do any other thing that may be incidental to any of the above objectives.</li>
+          </ol>
+        </div>
+
+        <div class="constitution-article fade-up" id="art4">
+          <h3>Article 4: Membership</h3>
+          <h4>4.1 Full Membership</h4>
+          <p>Membership of The Association shall be open to all old boys and girls of the School who have spent at least one year attending classes in the School.</p>
+          <h4>4.2 Honorary Membership</h4>
+          <p>Open to all:</p>
+          <ol type="i">
+            <li>Past and present Principals and Vice Principals of the school;</li>
+            <li>Public-spirited individuals and institutions who have served the school or contributed to its development in a very special way or have excelled in the service of mankind. Honorary membership may be conferred by the Association subject to recommendation by the NEC and ratification at an Annual General Meeting.</li>
+            <li>Honorary members shall not be eligible to vote or be voted for at elections.</li>
+          </ol>
+        </div>
+
+        <div class="constitution-article fade-up" id="art5">
+          <h3>Article 5: The Association and Its Subsidiary Associations</h3>
+          <h4>5.1 The Association</h4>
+          <p>The Association shall be the supreme body for all members and its decisions shall be final and binding on all members. Decisions taken at the Annual General Meeting are decisions of the Association.</p>
+          <h4>5.2 Subsidiary Associations</h4>
+          <p>The following Subsidiary Associations shall be permitted to operate under the umbrella of The Association:</p>
+          <ul>
+            <li><strong>Branches</strong> — All Members resident in a State of the Federation, overseas or cities and towns, provided they are not ALL members of the same set.</li>
+            <li><strong>Sets</strong> — All Members who were classmates or contemporaries while in School.</li>
+            <li><strong>Chapters</strong> — All Members in a tertiary educational institution.</li>
+          </ul>
+          <h4>5.3 Formation</h4>
+          <ol>
+            <li>A Subsidiary Association may be formed in any part of the country or overseas and shall register with the National Secretariat upon such formation.</li>
+            <li>All Subsidiary Associations shall deposit at least two copies of their constitutions/bye-laws at the National Secretariat.</li>
+            <li>Conflicts within or among Subsidiary Associations shall be referred to the NEC whose decision shall be final.</li>
+          </ol>
+        </div>
+
+        <div class="constitution-article fade-up" id="art6">
+          <h3>Article 6: Management of the Association</h3>
+          <p>The Association shall be managed by the <strong>National Executive Council (N.E.C.)</strong></p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art7">
+          <h3>Article 7: National Executive Council (NEC)</h3>
+          <h4>7.1 Membership of the NEC</h4>
+          <ol type="i">
+            <li>National President</li>
+            <li>National Vice-President 1</li>
+            <li>National Vice-President 2 — North America/Canada</li>
+            <li>National Vice-President 3 — Europe/UK</li>
+            <li>National Secretary</li>
+            <li>National Assistant Secretary</li>
+            <li>National Treasurer</li>
+            <li>National Publicity Secretary</li>
+            <li>National Social/Welfare Secretary</li>
+            <li>National Financial Secretary</li>
+            <li>3 Ex-Officio Members</li>
+            <li>National Legal Officer</li>
+            <li>National Auditor</li>
+            <li>Present Principal(s) of the School</li>
+          </ol>
+          <h4>7.2 Functions of the NEC</h4>
+          <ol type="i">
+            <li>Day-to-day management of The Association.</li>
+            <li>Power to raise funds (EXCEPT borrowing) in furtherance of the Association's activities.</li>
+            <li>Prepare Short and Long Term projections for the running of the Association.</li>
+            <li>Power to undertake projects and enter into contracts on behalf of the Association.</li>
+            <li>Convene meetings of the National Working Committee (NWC).</li>
+            <li>Power to create ad-hoc committees to deal with any matter in pursuit of aims and objectives.</li>
+          </ol>
+          <h4>7.3.1 The National President</h4>
+          <p>He shall head the Association; preside over all meetings; convene meetings through the National Secretary; co-ordinate the activities of all officers; be a signatory to bank accounts; delegate such powers as deemed fit; and represent The Association at key stakeholder events. The President shall have a casting vote in addition to his ordinary vote.</p>
+          <h4>7.3.2 The 1st National Vice-President</h4>
+          <p>Shall preside over meetings in absence of the President; attend PTA meetings to harmonize activities; perform other duties assigned by the President.</p>
+          <h4>7.3.3 The 2nd National Vice-President — America/Canada</h4>
+          <p>Shall be President of JOGSOBA America/Canada; serve as liaison officer between North American members and the NEC; endeavour to attend NEC meetings at least once physically per year.</p>
+          <h4>7.3.4 The 3rd National Vice-President — Europe/UK</h4>
+          <p>Shall be President of JOGSOBA Europe/UK; serve as liaison between European/UK members and the NEC; attend NEC meetings at least once physically per year.</p>
+          <h4>7.3.5 The National Secretary</h4>
+          <p>Shall perform all secretarial duties; summon all meetings; keep minutes; maintain an up-to-date member directory; handle all correspondence; be a signatory to bank accounts; and <strong>maintain the electronic portal of The Association through which all members can access the directory and information about the Association.</strong></p>
+          <h4>7.3.7 The National Treasurer</h4>
+          <p>Shall collect from the National Financial Secretary and pay to the Association's bank accounts all monies within two working days; be a signatory; prepare and submit annual financial projections; disburse all monies as approved by the President.</p>
+          <h4>7.3.8 The National Publicity Secretary</h4>
+          <p>Shall publicize meetings and events; work with the media; announce the Association's official position on matters; maintain regular contact with members through all communication channels.</p>
+          <h4>7.3.10 The National Financial Secretary</h4>
+          <p>Shall collect all monies due to the Association; keep an up-to-date account; prepare lists of defaulting members; liaise with Subsidiary Associations on dues collection.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art8">
+          <h3>Article 8: The National Working Committee (NWC)</h3>
+          <p>The NWC shall be an advisory body to the NEC. Membership shall consist of the NEC, Presidents and Secretaries of all Subsidiary Associations.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art9">
+          <h3>Article 9: Election of Officers and Procedure</h3>
+          <ol>
+            <li>On recommendation of NEC, the Board of Trustees shall appoint an Electoral Committee two months before the AGM.</li>
+            <li>Every financial Set/Branch shall be eligible to vote in any election.</li>
+            <li>To be eligible, a candidate's Set must have paid Annual Dues for a minimum of three years prior to election, and be nominated by two financial members (one from their set).</li>
+            <li>Elections shall be by delegate system to ensure equity among members.</li>
+            <li>To be eligible for the office of National President, a candidate must have been a member of the NEC for at least three years, anytime in the past.</li>
+            <li>The person obtaining the highest number of votes shall be deemed elected. In a tie, the Presiding Officer casts the deciding vote.</li>
+            <li>NEC elections shall take place at the AGM in March every three years. No officer shall hold the same office for more than two consecutive terms.</li>
+            <li>Elections may be held physically and virtually for non-Nigerian residents and shall be by Secret Ballot.</li>
+          </ol>
+        </div>
+
+        <div class="constitution-article fade-up" id="art10">
+          <h3>Article 10: Vacancy</h3>
+          <p>An office shall be deemed vacant by: death of the incumbent; resignation (travelling abroad for more than 12 months, prolonged ill-health, or any other reason); or removal from office (failing to attend NEC and General Meetings for more than two consecutive times without sufficient reason, or upon a motion of no confidence passed by at least two-thirds majority at an AGM/EGM).</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art11">
+          <h3>Article 11: Bye Election</h3>
+          <p>In the event of a vacancy in the NEC, such vacancy may be filled by bye-election at an emergency or extra-ordinary general meeting convened within three months. The tenure of the officer so elected shall be the un-expired term only.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art12">
+          <h3>Article 12: Finance of the Association</h3>
+          <p>The financial year commences 1st January and ends 31st December. Annual dues shall be paid before March of every year. Sources of funds include:</p>
+          <ol type="i">
+            <li>Subsidiary Associations' registration fees</li>
+            <li>Annual subscriptions by Sets/Branches</li>
+            <li>Special levies</li>
+            <li>Donations, gifts and endowments from members and non-members; profits from commercial ventures</li>
+            <li>Fund Raising Activities</li>
+            <li>Sales of publications, souvenirs and other items</li>
+            <li>Any other legitimate sources of income</li>
+          </ol>
+          <p>No expenditure shall be incurred without prior approval or authority of the NEC in writing or in the minutes of meeting.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art13">
+          <h3>Article 13: Bank Accounts</h3>
+          <p>Monies shall be deposited in banks approved by the Association. Signatories shall be the National President, the National Treasurer and the National Secretary. The National President and any other signatory can effect a transaction.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art14">
+          <h3>Article 14: Disbursement of Funds</h3>
+          <p>All payments shall receive the prior approval of the President.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art15">
+          <h3>Article 15: Trustees of the Association</h3>
+          <p>Trustees shall be seven (7) in number, appointed at an AGM by two-thirds majority vote, known as <strong>"THE REGISTERED TRUSTEES OF IJEBU-ODE GRAMMAR SCHOOL OLD BOYS' ASSOCIATION."</strong> No Trustee shall be less than 65 or more than 85 years of age. No two Trustees may be members of the same Set. Trustees hold office for ten years.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art16">
+          <h3>Article 16: Powers of the Trustees</h3>
+          <p>By virtue of the grant of certificate of incorporation under Companies and Allied Matters Act, 2020, the Trustees become a body corporate with perpetual succession and power to sue and be sued. They hold power to hold and administer the property of the Association and to raise money to secure or discharge any debt or obligation.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art17">
+          <h3>Article 17: Common Seal</h3>
+          <p>The Trustees shall have a Common Seal kept in the custody of the National Secretary. All documents executed by the Trustees shall be signed by the Trustees, the National President and National Secretary, and sealed with the common seal.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art18">
+          <h3>Article 18: Meetings and Notice of Meetings</h3>
+          <ul>
+            <li>The AGM shall take place in March of every year (not exceeding May).</li>
+            <li>An Extraordinary General Meeting (EOGM) may be convened by the National Secretary upon a resolution of the NEC or upon written request by Presidents and Secretaries of financial member sets.</li>
+            <li>An Emergency General Meeting (EGM) may be convened upon a resolution of the NEC and on the directive of the President.</li>
+            <li>The NEC shall meet at least once in every three months.</li>
+            <li>Notices: 3 weeks' notice for AGM/EOGM; 2 weeks' notice for NEC, NWC, and GM meetings.</li>
+          </ul>
+        </div>
+
+        <div class="constitution-article fade-up" id="art19">
+          <h3>Article 19: Quorum at Meetings</h3>
+          <ul>
+            <li><strong>NEC meetings:</strong> National President (or VP), National Secretary (or Asst. Secretary) and 3 other members.</li>
+            <li><strong>General meetings:</strong> National President (or VP), National Secretary (or Asst. Secretary) and 20 other members.</li>
+            <li><strong>AGM:</strong> National President (or VP), National Secretary (or Asst. Secretary) and 25 other members.</li>
+            <li><strong>Trustees:</strong> 4 members.</li>
+            <li><strong>NWC:</strong> National President (or VP), National Secretary (or Asst. Secretary) and 10 other members.</li>
+            <li><strong>EOGM (NEC-convened):</strong> 20 members spread among Sets/Branches.</li>
+            <li><strong>EOGM (member-requisitioned):</strong> 40 members spread among Sets/Branches.</li>
+          </ul>
+        </div>
+
+        <div class="constitution-article fade-up" id="art20">
+          <h3>Article 20: Voting Rights</h3>
+          <p>At all meetings, each member shall have one vote. In the event of a tie, the person presiding shall have a casting vote.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art21">
+          <h3>Article 21: Appointment of External Auditor</h3>
+          <p>An external auditor shall be appointed by NEC subject to ratification by the AGM. The External Auditor shall be responsible for auditing the Association's accounts; present annual reports/accounts to the AGM; and upon receipt of a petition, conduct appropriate investigations and submit findings to the NEC or AGM.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art22">
+          <h3>Article 22: Amendments</h3>
+          <p>The Constitution may be amended, in part or in whole, by a resolution passed at an Annual or Extraordinary General Meeting, upheld by a majority of at least two-thirds of the members present. Notice of the proposed amendment shall be circulated at least 28 days in advance.</p>
+        </div>
+
+        <div class="constitution-article fade-up" id="art23">
+          <h3>Article 23: Commencement</h3>
+          <p>This Constitution shall come into force upon ratification by a simple majority of members present at an Annual General Meeting or Extraordinary General Meeting convened for that purpose.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container header-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:14px;"><img src="img/school-crest.jpg" alt="JOGSOBA" class="brand-crest" style="width:38px;height:38px;"><span class="brand-text"><span class="name" style="color:var(--text-on-purple);font-size:15px;">Ijebu-Ode Grammar School</span></span></div>
+        <p style="font-size:13.5px;max-width:280px;">Together in Unity, Excellence &amp; Service since 1913.</p>
+        <p class="footer-motto">"Non Nobis Domine"</p>
+      </div>
+      <div><h5>Platform</h5><a href="about.html">About &amp; History</a><a href="students.html">Student Resources</a><a href="alumni.html">JOGSOBA Network</a><a href="constitution.html">Constitution</a><a href="admin.html">Admin Console</a></div>
+      <div><h5>Chapters</h5><a href="https://www.jogsobanorthamerica.com/" target="_blank" rel="noopener">JOGSOBA North America</a><a href="alumni.html">JOGSOBA Europe/UK</a><a href="alumni.html">JOGSOBA Lagos &amp; Ogun</a></div>
+      <div><h5>Governance</h5><a href="constitution.html">NEC Structure</a><a href="constitution.html">Membership</a><a href="constitution.html">Elections</a><a href="admin.html">Admin Login</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Ijebu-Ode Grammar School Old Boys' Association. Prototype — not yet live.</span>
+      <span>Built by a serving corps member · <a href="https://www.linkedin.com/in/akingbola-samuel-063058250/" target="_blank" rel="noopener">AKINGBOLA SAMUEL</a> · NYSC CDS Project</span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
